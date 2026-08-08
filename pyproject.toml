@@ -1,0 +1,31 @@
+[project]
+name = "defdiff"
+version = "0.1.0"
+description = "Compare Python call trees between Git revisions."
+readme = "README.md"
+authors = [{ name = "Dylan Modesitt", email = "dylanmodesitt@gmail.com" }]
+requires-python = ">=3.14"
+license = "MIT"
+keywords = ["diff", "git", "ast", "call-graph", "code-review"]
+dependencies = []
+
+[project.scripts]
+defdiff = "defdiff.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[build-system]
+requires = ["uv_build>=0.11.19,<0.13"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["SIM108"]
